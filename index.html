@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROOMIX 3D — Interior Studio</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">ROOMIX<span>3D</span></div>
+  <div class="project-name">ჩემი დიზაინის პროექტი</div>
+  <div class="top-actions">
+    <button id="saveBtn" class="top-btn">შენახვა</button>
+    <button id="resetBtn" class="top-btn">თავიდან დაწყება</button>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <aside class="sidebar">
+    <div class="section-label">OBJECT LIBRARY</div>
+    <h2>ობიექტების ბიბლიოთეკა</h2>
+    <p class="muted">აირჩიე და დაამატე ოთახში</p>
+
+    <input id="search" class="search" placeholder="⌕  მოძებნე ობიექტი...">
+
+    <div class="categories">
+      <button class="category active" data-category="all">ყველა</button>
+      <button class="category" data-category="living">მისაღები</button>
+      <button class="category" data-category="bedroom">საძინებელი</button>
+      <button class="category" data-category="kitchen">სამზარეულო</button>
+      <button class="category" data-category="bathroom">აბაზანა</button>
+      <button class="category" data-category="decor">დეკორი</button>
+      <button class="category" data-category="structure">კონსტრუქცია</button>
+    </div>
+
+    <div id="assetList" class="asset-list">
+      <button class="asset" data-item="sofa" data-category="living">🛋️ <span>დივანი</span></button>
+      <button class="asset" data-item="armchair" data-category="living">🪑 <span>სავარძელი</span></button>
+      <button class="asset" data-item="coffeeTable" data-category="living">▤ <span>ჟურნალის მაგიდა</span></button>
+      <button class="asset" data-item="tv" data-category="living">📺 <span>ტელევიზორი</span></button>
+      <button class="asset" data-item="fireplace" data-category="living">🔥 <span>ბუხარი</span></button>
+      <button class="asset" data-item="bookshelf" data-category="living">📚 <span>წიგნების თარო</span></button>
+
+      <button class="asset" data-item="bed" data-category="bedroom">🛏️ <span>საწოლი</span></button>
+      <button class="asset" data-item="wardrobe" data-category="bedroom">🚪 <span>გარდერობი</span></button>
+      <button class="asset" data-item="nightstand" data-category="bedroom">🗄️ <span>ტუმბო</span></button>
+      <button class="asset" data-item="dresser" data-category="bedroom">▤ <span>კომოდი</span></button>
+
+      <button class="asset" data-item="fridge" data-category="kitchen">🧊 <span>მაცივარი</span></button>
+      <button class="asset" data-item="stove" data-category="kitchen">♨️ <span>ქურა</span></button>
+      <button class="asset" data-item="sink" data-category="kitchen">🚰 <span>ნიჟარა</span></button>
+      <button class="asset" data-item="kitchenCabinet" data-category="kitchen">▥ <span>სამზარეულოს კარადა</span></button>
+      <button class="asset" data-item="diningTable" data-category="kitchen">🍽️ <span>სასადილო მაგიდა</span></button>
+
+      <button class="asset" data-item="bathtub" data-category="bathroom">🛁 <span>აბაზანა</span></button>
+      <button class="asset" data-item="toilet" data-category="bathroom">🚽 <span>უნიტაზი</span></button>
+      <button class="asset" data-item="shower" data-category="bathroom">🚿 <span>შხაპი</span></button>
+
+      <button class="asset" data-item="plant" data-category="decor">🪴 <span>მცენარე</span></button>
+      <button class="asset" data-item="floorLamp" data-category="decor">💡 <span>იატაკის სანათი</span></button>
+      <button class="asset" data-item="rug" data-category="decor">▧ <span>ხალიჩა</span></button>
+      <button class="asset" data-item="painting" data-category="decor">🖼️ <span>ნახატი</span></button>
+      <button class="asset" data-item="mirror" data-category="decor">◫ <span>სარკე</span></button>
+
+      <button class="asset" data-item="partition" data-category="structure">▰ <span>შიდა კედელი</span></button>
+      <button class="asset" data-item="door" data-category="structure">🚪 <span>კარი</span></button>
+      <button class="asset" data-item="window" data-category="structure">▦ <span>ფანჯარა</span></button>
+      <button class="asset" data-item="ceilingLight" data-category="structure">✨ <span>ჭერის სანათი</span></button>
+    </div>
+
+    <div class="library-tip">
+      <strong>✦ როგორ დაამატო?</strong>
+      <p>დააჭირე ობიექტს, შემდეგ კი გადაიტანე ოთახში სასურველ ადგილას.</p>
+    </div>
+  </aside>
+
+  <section class="center">
+    <div class="viewport-toolbar">
+      <div>
+        <strong>3D სამუშაო სივრცე</strong>
+        <span class="live-dot">● LIVE</span>
+      </div>
+      <div class="view-actions">
+        <button id="view3d" class="view-btn active">3D ხედი</button>
+        <button id="viewTop" class="view-btn">ზემოდან</button>
+        <button id="gridBtn" class="view-btn">ბადე</button>
+      </div>
+    </div>
+
+    <div id="viewport">
+      <div id="loading">ROOMIX 3D იტვირთება...</div>
+    </div>
+
+    <div class="bottom-bar">
+      <span id="status">მზად არის სამუშაოდ</span>
+      <span id="objectCount">ობიექტები: 0</span>
+    </div>
+  </section>
+
+  <aside class="inspector">
+    <div class="section-label">OBJECT SETTINGS</div>
+    <h2>ობიექტის პარამეტრები</h2>
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">◇</div>
+      <strong>ობიექტი არ არის არჩეული</strong>
+      <p>დააჭირე ოთახში არსებულ ობიექტს მისი შესაცვლელად.</p>
+    </div>
+
+    <div id="settings" class="settings hidden">
+      <div class="selected-card">
+        <span id="selectedIcon">◇</span>
+        <div>
+          <strong id="selectedName">ობიექტი</strong>
+          <small>ROOMIX 3D OBJECT</small>
+        </div>
+      </div>
+
+      <h3>მასალა და ტექსტურა</h3>
+      <label>ტექსტურის ტიპი</label>
+      <select id="textureType">
+        <option value="wood">ნატურალური ხე</option>
+        <option value="marble">მარმარილო</option>
+        <option value="concrete">ბეტონი</option>
+        <option value="stone">ქვა</option>
+        <option value="fabric">ქსოვილი</option>
+        <option value="metal">ლითონი</option>
+        <option value="tile">კერამიკული ფილა</option>
+      </select>
+
+      <label>ფერი</label>
+      <input id="objectColor" type="color" value="#b58b65">
+
+      <h3>მდებარეობა</h3>
+      <div class="field-grid">
+        <label>X<input id="posX" type="number" step=".1" value="0"></label>
+        <label>Y<input id="posY" type="number" step=".1" value="0"></label>
+        <label>Z<input id="posZ" type="number" step=".1" value="0"></label>
+      </div>
+
+      <h3>ზომა</h3>
+      <div class="field-grid">
+        <label>სიგანე<input id="scaleX" type="number" step=".1" min=".1" value="1"></label>
+        <label>სიმაღლე<input id="scaleY" type="number" step=".1" min=".1" value="1"></label>
+        <label>სიღრმე<input id="scaleZ" type="number" step=".1" min=".1" value="1"></label>
+      </div>
+
+      <h3>მოქმედებები</h3>
+      <button id="rotateBtn" class="action-btn">↻ 90° შემობრუნება</button>
+      <button id="duplicateBtn" class="action-btn">▣ დუბლირება</button>
+      <button id="deleteBtn" class="action-btn danger">✕ წაშლა</button>
+    </div>
+  </aside>
+
+</main>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
